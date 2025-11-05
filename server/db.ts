@@ -1,6 +1,15 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { 
+  InsertUser, 
+  users, 
+  projects, 
+  InsertProject,
+  tasks,
+  InsertTask,
+  chatMessages,
+  InsertChatMessage 
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +98,117 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// ============================================
+// PROJECTS
+// ============================================
+
+export async function createProject(data: { name: string; description?: string; githubRepo?: string; ownerId: number }) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(projects).values(data);
+  return result;
+}
+
+export async function getProjectsByUserId(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return db.select().from(projects).where(eq(projects.ownerId, userId));
+}
+
+export async function getProjectById(projectId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(projects).where(eq(projects.id, projectId)).limit(1);
+  return result[0];
+}
+
+export async function updateProject(projectId: number, data: Partial<InsertProject>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.update(projects).set(data).where(eq(projects.id, projectId));
+}
+
+export async function deleteProject(projectId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.delete(projects).where(eq(projects.id, projectId));
+}
+
+// ============================================
+// TASKS
+// ============================================
+
+export async function createTask(data: InsertTask) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(tasks).values(data);
+  return result;
+}
+
+export async function getTasksByProjectId(projectId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return db.select().from(tasks).where(eq(tasks.projectId, projectId));
+}
+
+export async function getTaskById(taskId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(tasks).where(eq(tasks.id, taskId)).limit(1);
+  return result[0];
+}
+
+export async function updateTask(taskId: number, data: Partial<InsertTask>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.update(tasks).set(data).where(eq(tasks.id, taskId));
+}
+
+export async function deleteTask(taskId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.delete(tasks).where(eq(tasks.id, taskId));
+}
+
+// ============================================
+// CHAT MESSAGES
+// ============================================
+
+export async function createChatMessage(data: InsertChatMessage) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.insert(chatMessages).values(data);
+}
+
+export async function getChatMessagesByUserId(userId: number, limit: number = 50) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return db.select()
+    .from(chatMessages)
+    .where(eq(chatMessages.userId, userId))
+    .orderBy(chatMessages.createdAt)
+    .limit(limit);
+}
+
+export async function getChatMessagesByProjectId(projectId: number, limit: number = 50) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return db.select()
+    .from(chatMessages)
+    .where(eq(chatMessages.projectId, projectId))
+    .orderBy(chatMessages.createdAt)
+    .limit(limit);
+}
