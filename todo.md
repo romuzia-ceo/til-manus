@@ -42,3 +42,14 @@
 - [ ] Exportação de dados (JSON, CSV)
 - [ ] Testes automatizados
 - [ ] CI/CD com GitHub Actions
+
+
+## Rebranding para TIL (Today I Learn)
+- [x] Copiar logo TIL para diretório public
+- [x] Atualizar variáveis de ambiente (VITE_APP_TITLE, VITE_APP_LOGO)
+- [x] Definir paleta de cores baseada no azul turquesa (#5DD9D2)
+- [x] Aplicar novo tema no index.css (dark theme por padrão)
+- [x] Atualizar textos da landing page
+- [x] Atualizar título e descrição do projeto
+- [x] Atualizar todas as páginas com branding TIL
+- [x] Testar responsividade e contraste de cores

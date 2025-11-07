@@ -38,10 +38,10 @@ export default function Home() {
         <section className="container py-24 space-y-8">
           <div className="max-w-3xl mx-auto text-center space-y-4">
             <h2 className="text-5xl font-bold tracking-tight">
-              Gestão de Tarefas com <span className="text-primary">Inteligência Artificial</span>
+              <span className="text-primary">Today I Learn</span> - Gestão Inteligente de Projetos
             </h2>
             <p className="text-xl text-muted-foreground">
-              Organize seus projetos, gerencie tarefas e conte com um assistente de IA para aumentar sua produtividade.
+              Plataforma moderna de gestão de tarefas e projetos com assistente de IA integrado. Aprenda, organize e evolua todos os dias.
             </p>
             <div className="flex gap-4 justify-center pt-4">
               <a href={getLoginUrl()}>
@@ -53,22 +53,22 @@ export default function Home() {
 
         <section className="container py-16">
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="p-6 border rounded-lg space-y-2">
-              <h3 className="text-xl font-semibold">Projetos Organizados</h3>
+            <div className="p-6 border rounded-lg space-y-2 hover:border-primary transition-colors">
+              <h3 className="text-xl font-semibold text-primary">📚 Aprenda Diariamente</h3>
               <p className="text-muted-foreground">
-                Crie e gerencie múltiplos projetos de desenvolvimento com facilidade.
+                Organize seus projetos de aprendizagem e acompanhe seu progresso com métricas detalhadas.
               </p>
             </div>
-            <div className="p-6 border rounded-lg space-y-2">
-              <h3 className="text-xl font-semibold">Tarefas Inteligentes</h3>
+            <div className="p-6 border rounded-lg space-y-2 hover:border-primary transition-colors">
+              <h3 className="text-xl font-semibold text-primary">✅ Tarefas Inteligentes</h3>
               <p className="text-muted-foreground">
-                Organize tarefas por status, prioridade e atribua para membros da equipa.
+                Sistema Kanban completo com prioridades, status e atribuição de responsáveis.
               </p>
             </div>
-            <div className="p-6 border rounded-lg space-y-2">
-              <h3 className="text-xl font-semibold">Assistente de IA</h3>
+            <div className="p-6 border rounded-lg space-y-2 hover:border-primary transition-colors">
+              <h3 className="text-xl font-semibold text-primary">🤖 Assistente IA</h3>
               <p className="text-muted-foreground">
-                Converse com IA para obter ajuda com código, explicações e sugestões.
+                Chat integrado com inteligência artificial para tirar dúvidas e obter sugestões.
               </p>
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function Home() {
 
       <footer className="border-t py-8">
         <div className="container text-center text-sm text-muted-foreground">
-          <p>TaskFlow - Gestão de Tarefas com IA © 2025</p>
+          <p>TIL - Today I Learn © 2025 | Aprenda algo novo todos os dias</p>
         </div>
       </footer>
     </div>

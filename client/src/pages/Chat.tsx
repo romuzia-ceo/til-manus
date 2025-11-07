@@ -36,17 +36,17 @@ export default function Chat() {
     <DashboardLayout>
       <div className="h-full flex flex-col">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold">Chat com IA</h1>
+          <h1 className="text-3xl font-bold">🤖 Assistente <span className="text-primary">TIL</span></h1>
           <p className="text-muted-foreground mt-2">
-            Converse com o assistente de IA para ajuda com código e tarefas
+            Tire dúvidas, peça explicações e obtenha sugestões para seus projetos de aprendizagem
           </p>
         </div>
 
         <Card className="flex-1 flex flex-col">
           <CardHeader>
-            <CardTitle>Assistente de Desenvolvimento</CardTitle>
+            <CardTitle>Assistente Inteligente TIL</CardTitle>
             <CardDescription>
-              Faça perguntas sobre código, tarefas ou gestão de projetos
+              Seu parceiro de aprendizagem com inteligência artificial
             </CardDescription>
           </CardHeader>
           <CardContent className="flex-1 flex flex-col">
@@ -81,7 +81,10 @@ export default function Chat() {
                 ))
               ) : (
                 <div className="flex items-center justify-center h-full text-muted-foreground">
-                  <p>Nenhuma mensagem ainda. Comece a conversar!</p>
+                  <div className="text-center space-y-2">
+                    <p className="text-lg">👋 Olá! Sou o assistente TIL.</p>
+                    <p className="text-sm">Como posso ajudar no seu aprendizado hoje?</p>
+                  </div>
                 </div>
               )}
               

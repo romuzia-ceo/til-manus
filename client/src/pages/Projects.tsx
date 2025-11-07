@@ -56,9 +56,9 @@ export default function Projects() {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold">Projetos</h1>
+            <h1 className="text-3xl font-bold">Projetos de Aprendizagem</h1>
             <p className="text-muted-foreground mt-2">
-              Gerencie todos os seus projetos de desenvolvimento
+              Organize seus projetos e acompanhe seu progresso de aprendizagem
             </p>
           </div>
           
@@ -125,7 +125,7 @@ export default function Projects() {
         {projects && projects.length === 0 ? (
           <Card>
             <CardContent className="flex flex-col items-center justify-center py-16">
-              <p className="text-muted-foreground mb-4">Nenhum projeto criado ainda</p>
+              <p className="text-muted-foreground mb-4">🎓 Comece sua jornada! Crie seu primeiro projeto de aprendizagem.</p>
               <Button onClick={() => setIsDialogOpen(true)}>
                 <Plus className="w-4 h-4 mr-2" />
                 Criar Primeiro Projeto

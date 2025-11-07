@@ -26,9 +26,9 @@ export default function Dashboard() {
     <DashboardLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold">Bem-vindo, {user?.name || 'Utilizador'}!</h1>
+          <h1 className="text-3xl font-bold">Bem-vindo ao <span className="text-primary">TIL</span>, {user?.name || 'Utilizador'}!</h1>
           <p className="text-muted-foreground mt-2">
-            Gerencie seus projetos e tarefas de forma eficiente
+            O que você vai aprender hoje? Organize seus projetos e tarefas de forma inteligente.
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export default function Dashboard() {
           <CardContent>
             {activeProjects.length === 0 ? (
               <div className="text-center py-8">
-                <p className="text-muted-foreground mb-4">Nenhum projeto criado ainda</p>
+                <p className="text-muted-foreground mb-4">🚀 Comece sua jornada de aprendizagem!</p>
                 <Link href="/projects">
                   <Button>Criar Primeiro Projeto</Button>
                 </Link>
